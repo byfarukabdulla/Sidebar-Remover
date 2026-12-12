@@ -227,14 +227,6 @@ if (supportEmailLink) {
   });
 }
 
-const madeByLink = $("madeByLink");
-if (madeByLink) {
-  madeByLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    openExternalUrl("https://byfarukabdulla.vercel.app/?utm_source=sidebar_remover_extension&utm_medium=extension&utm_campaign=creator_credit");
-  });
-}
-
 document.querySelectorAll('a[target="_blank"]').forEach((a) => {
   a.addEventListener("click", (e) => {
     e.preventDefault();
