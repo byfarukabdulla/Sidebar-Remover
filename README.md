@@ -53,7 +53,7 @@
 | 🚫 **Scrollbar Killer** | Suppresses vertical &amp; horizontal scrollbars while retaining full wheel, trackpad, and keyboard scrolling. |
 | 🔒 **100% Local &amp; Private** | Runs purely in your browser. Zero tracking, zero telemetry, and zero remote network requests. |
 | 🎛️ **Per-Site Controls** | Enable or disable per website with a single click in the popup; automatically saves your preference per domain. |
-| ☕ **Direct Support & Feedback** | Built-in troubleshooting diagnostics panel, Ko-fi donation link, and feature request form. |
+| ☕ **Direct Support & Feedback** | Built-in troubleshooting diagnostics panel and feature request form. |
 | 🔤 **100% Offline & Private** | Self-hosted local typography with zero external CDN calls, 100% GDPR-compliant. |
 | ⚡ **Neo-Brutalist UI** | High-contrast neo-brutalist pop interface with tactile switches and micro-animations. |
 
@@ -79,7 +79,7 @@
 2. **Open the Popup**: Click the **Sidebar Remover** toolbar icon to view controls for the active website.
 3. **Hide Scrollbars Switch**: Toggle scrollbar suppression on or off without losing trackpad or mouse wheel scrolling.
 4. **Hide Sidebar Switch**: Instantly toggle sidebar removal on or off for the current domain with real-time feedback.
-5. **Support & Feedback**: Use the Neo-Brutalist footer buttons to open the built-in Support panel, submit feature requests, or support development on Ko-fi.
+5. **Support & Feedback**: Use the Neo-Brutalist footer buttons to open the built-in Support panel or submit feature requests.
 
 ---
 
@@ -93,10 +93,9 @@
 
 <div align="center">
 
-Made with ❤️ by [byfarukabdulla](https://github.com/byfarukabdulla) • [Contact Developer](https://byfarukabdulla.vercel.app/contact?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=creator_credit) • Last updated: 12-11-2026
+Made with ❤️ by [Faruk](https://github.com/byfarukabdulla) • [Contact Developer](https://byfarukabdulla.vercel.app/contact?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=creator_credit) • Last updated: 12-11-2026
 
 [![Contact Developer](https://img.shields.io/badge/Contact_Developer-Visit-8FB7A0?style=for-the-badge&logo=vercel&logoColor=white)](https://byfarukabdulla.vercel.app/contact?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=creator_credit)
-[![Support on Ko-fi](https://img.shields.io/badge/Support_on_Ko--fi-Donate-72A4F2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/byfarukabdulla?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=donation)
 [![Star on GitHub](https://img.shields.io/badge/Star_on_GitHub-★-F43F87?style=for-the-badge&logo=github&logoColor=white)](https://github.com/byfarukabdulla/Sidebar-Remover)
 
 </div>

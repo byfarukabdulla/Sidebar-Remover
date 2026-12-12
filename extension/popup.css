@@ -689,6 +689,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  margin-top: 10px;
   background-color: #171922;
   border: 2px solid var(--border-dark);
   border-radius: 10px;

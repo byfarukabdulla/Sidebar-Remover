@@ -320,7 +320,6 @@
   function scoreElement(el) {
     if (!(el instanceof HTMLElement) || evaluated.has(el) || el.hasAttribute(HIDDEN_ATTR)) return -1;
     if (el.id && el.id.startsWith("sbr-")) return -1;
-    evaluated.add(el);
 
     const rect = el.getBoundingClientRect();
     const vw = window.innerWidth;
@@ -330,6 +329,7 @@
 
     const cs = getComputedStyle(el);
     if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return -1;
+    evaluated.add(el);
 
     // Geometry: narrow icon rails up to wide documentation sidebars
     const widthOk = rect.width >= 35 && rect.width <= Math.min(680, vw * 0.48);
@@ -362,9 +362,9 @@
     }
 
     const navItemCount = (!named && !semantic && hasWiderSibling)
-      ? el.querySelectorAll("a, [role=link], [role=menuitem], [role=treeitem], [role=tab]").length
+      ? el.querySelectorAll("a, button, [role=link], [role=menuitem], [role=treeitem], [role=tab]").length
       : 0;
-    const structuralSidebar = hasWiderSibling && rect.width >= 100 && rect.width <= 420 && rect.height >= vh * 0.5 && navItemCount >= 4;
+    const structuralSidebar = hasWiderSibling && rect.width >= 36 && rect.width <= 420 && rect.height >= vh * 0.5 && navItemCount >= 3;
 
     if (!named && !semantic && !structuralSidebar) return -1;
 
@@ -526,6 +526,10 @@
       observer = new MutationObserver((muts) => {
         let any = false;
         for (const m of muts) {
+          if (m.target instanceof HTMLElement && m.target !== document.body && m.target !== document.documentElement && !m.target.hasAttribute(HIDDEN_ATTR)) {
+            evaluated.delete(m.target);
+            pending.add(m.target);
+          }
           for (const n of m.addedNodes) {
             if (n.nodeType === 1 && n.id !== STYLE_ID && !n.hasAttribute(HIDDEN_ATTR)) {
               pending.add(n);
@@ -555,6 +559,23 @@
     evaluated = new WeakSet();
   }
 
+  let rescanTimers = [];
+  function clearRescanTimers() {
+    rescanTimers.forEach(clearTimeout);
+    rescanTimers = [];
+  }
+  function scheduleDelayedRescans() {
+    clearRescanTimers();
+    for (const ms of [300, 1000, 2500]) {
+      rescanTimers.push(setTimeout(() => {
+        if (enabled && !paused) {
+          resetEvaluated();
+          fullRescan();
+        }
+      }, ms));
+    }
+  }
+
   // ---------- lifecycle & message routing ----------
   async function apply() {
     const s = await loadSettings();
@@ -569,8 +590,10 @@
       resetEvaluated();
       fullRescan();
       observe();
+      scheduleDelayedRescans();
     } else {
       paused = true;
+      clearRescanTimers();
       observer && observer.disconnect();
       restoreAll();
     }
@@ -669,5 +692,9 @@
   }
   window.addEventListener("load", () => {
     if (scrollbarsActive) syncShadowScrollbars(true);
+    if (enabled && !paused) {
+      resetEvaluated();
+      fullRescan();
+    }
   }, { once: true });
 })();
