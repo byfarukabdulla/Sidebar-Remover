@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-Sitemap: https://witrfaruk.github.io/Sidebar-Remover/sitemap.xml
+Sitemap: https://byfarukabdulla.github.io/Sidebar-Remover/sitemap.xml

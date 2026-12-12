@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="extension/icons/icon128.png" width="96" height="96" alt="Sidebar Remover Logo" />
 
@@ -6,7 +6,7 @@
 
 **Reclaim your screen space. Enjoy clean, distraction-free reading on any website.**
 
-[![Live Landing Page](https://img.shields.io/badge/Live_Demo-GitHub_Pages-F43F87?style=for-the-badge&logo=githubpages&logoColor=white)](https://witrfaruk.github.io/Sidebar-Remover/)
+[![Live Landing Page](https://img.shields.io/badge/Live_Demo-GitHub_Pages-F43F87?style=for-the-badge&logo=githubpages&logoColor=white)](https://byfarukabdulla.github.io/Sidebar-Remover/)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-FF705E?style=for-the-badge&logo=googlechrome&logoColor=white)](#)
 [![Privacy First](https://img.shields.io/badge/Privacy-100%25_Local-8FB7A0?style=for-the-badge)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-72A4F2?style=for-the-badge)](#)
@@ -14,7 +14,7 @@
 
 <br/>
 
-<a href="https://witrfaruk.github.io/Sidebar-Remover/">
+<a href="https://byfarukabdulla.github.io/Sidebar-Remover/">
   <img src="assets/banner.svg" width="100%" alt="Sidebar Remover Live Animation" />
 </a>
 
@@ -25,7 +25,7 @@
 ---
 
 ### 🌐 Official Website &amp; Live Demo
-👉 **[Visit the Live Website on GitHub Pages](https://witrfaruk.github.io/Sidebar-Remover/)** to try the interactive before/after simulation!
+👉 **[Visit the Live Website on GitHub Pages](https://byfarukabdulla.github.io/Sidebar-Remover/)** to try the interactive before/after simulation!
 
 ---
 
@@ -64,7 +64,7 @@
 #### Method 1: Load in Developer Mode (Instant)
 1. **Clone this repository**:
    ```bash
-   git clone https://github.com/witrfaruk/Sidebar-Remover.git
+   git clone https://github.com/byfarukabdulla/Sidebar-Remover.git
    ```
 2. Open Chrome and navigate to `chrome://extensions/`.
 3. Enable **Developer mode** using the toggle in the top-right corner.
@@ -93,10 +93,10 @@
 
 <div align="center">
 
-Made with ❤️ by [WitrFaruk](https://github.com/witrfaruk) • [Contact Developer](https://witrfaruk.vercel.app/contact?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=creator_credit)
+Made with ❤️ by [byfarukabdulla](https://github.com/byfarukabdulla) • [Contact Developer](https://byfarukabdulla.vercel.app/contact?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=creator_credit) • Last updated: 12-11-2026
 
-[![Contact Developer](https://img.shields.io/badge/Contact_Developer-Visit-8FB7A0?style=for-the-badge&logo=vercel&logoColor=white)](https://witrfaruk.vercel.app/contact?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=creator_credit)
-[![Support on Ko-fi](https://img.shields.io/badge/Support_on_Ko--fi-Donate-72A4F2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/witrfaruk?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=donation)
-[![Star on GitHub](https://img.shields.io/badge/Star_on_GitHub-★-F43F87?style=for-the-badge&logo=github&logoColor=white)](https://github.com/witrfaruk/Sidebar-Remover)
+[![Contact Developer](https://img.shields.io/badge/Contact_Developer-Visit-8FB7A0?style=for-the-badge&logo=vercel&logoColor=white)](https://byfarukabdulla.vercel.app/contact?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=creator_credit)
+[![Support on Ko-fi](https://img.shields.io/badge/Support_on_Ko--fi-Donate-72A4F2?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/byfarukabdulla?utm_source=sidebar_remover_readme&utm_medium=referral&utm_campaign=donation)
+[![Star on GitHub](https://img.shields.io/badge/Star_on_GitHub-★-F43F87?style=for-the-badge&logo=github&logoColor=white)](https://github.com/byfarukabdulla/Sidebar-Remover)
 
 </div>

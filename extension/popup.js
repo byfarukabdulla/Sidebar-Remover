@@ -1,4 +1,4 @@
-const DEFAULTS = {
+﻿const DEFAULTS = {
   globalEnabled: false,      // Hide sidebar by default: OFF
   hideScrollbars: true,      // Hide scrollbars by default: ON
   sitePreferences: {},       // { [hostname]: { sidebar: bool, scrollbars: bool } }
@@ -211,14 +211,6 @@ function openExternalUrl(url) {
 }
 
 // 4. Footer link openers
-const donateLink = $("donateLink");
-if (donateLink) {
-  donateLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    openExternalUrl("https://ko-fi.com/witrfaruk?utm_source=sidebar_remover_extension&utm_medium=extension&utm_campaign=donation");
-  });
-}
-
 const requestFeatureLink = $("requestFeatureLink");
 if (requestFeatureLink) {
   requestFeatureLink.addEventListener("click", (e) => {
@@ -231,7 +223,7 @@ const supportEmailLink = $("supportEmailLink");
 if (supportEmailLink) {
   supportEmailLink.addEventListener("click", (e) => {
     e.preventDefault();
-    openExternalUrl("mailto:witrfaruk@proton.me");
+    openExternalUrl("mailto:byfarukabdulla@gmail.com");
   });
 }
 
@@ -239,7 +231,7 @@ const madeByLink = $("madeByLink");
 if (madeByLink) {
   madeByLink.addEventListener("click", (e) => {
     e.preventDefault();
-    openExternalUrl("https://witrfaruk.vercel.app/?utm_source=sidebar_remover_extension&utm_medium=extension&utm_campaign=creator_credit");
+    openExternalUrl("https://byfarukabdulla.vercel.app/?utm_source=sidebar_remover_extension&utm_medium=extension&utm_campaign=creator_credit");
   });
 }
 

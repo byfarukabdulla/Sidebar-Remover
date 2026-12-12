@@ -3,49 +3,63 @@
    Only active when html does NOT have .sbr-show-scrollbars
    ========================================================================== */
 
-/* 1. Standard CSS Scrollbar Killer (Firefox / Standards) */
-html:not(.sbr-show-scrollbars),
-html:not(.sbr-show-scrollbars) body,
-html:not(.sbr-show-scrollbars) :root,
-html:not(.sbr-show-scrollbars) * {
+/* 1. Standard CSS Scrollbar Killer (Firefox / Standards / Chrome 121+) */
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2),
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) :root,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::before,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::after {
   scrollbar-width: none !important;
   scrollbar-color: transparent transparent !important;
   -ms-overflow-style: none !important;
 }
 
 /* 2. Prevent viewport horizontal scrollbar overflow */
-html:not(.sbr-show-scrollbars),
-html:not(.sbr-show-scrollbars) body {
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2),
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body {
   overflow-x: clip !important;
 }
 
-/* 3. Chrome / Chromium / WebKit Scrollbars (Vertical & Horizontal)
+/* 3. Chrome / Chromium / WebKit Scrollbars (Root + All Descendants, Vertical & Horizontal)
    Scoped strictly to html:not(.sbr-show-scrollbars) so native scrollbars
    restore 100% untouched when toggled OFF. */
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar:horizontal,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar:horizontal,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar:vertical,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar:vertical,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-thumb,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-thumb,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-thumb:horizontal,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-thumb:horizontal,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-thumb:vertical,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-thumb:vertical,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-track,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-track,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-track:horizontal,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-track:horizontal,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-track-piece,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-track-piece,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-button,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-button,
-html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-corner,
-html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-corner,
-html:not(.sbr-show-scrollbars) ::-webkit-resizer,
-html:not(.sbr-show-scrollbars) *::-webkit-resizer {
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar:vertical,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar:vertical,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar:vertical,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-thumb,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-thumb,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-thumb,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-thumb:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-thumb:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-thumb:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-thumb:vertical,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-thumb:vertical,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-thumb:vertical,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-track,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-track,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-track,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-track:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-track:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-track:horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-track-piece,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-track-piece,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-track-piece,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-button,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-button,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-button,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-corner,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-corner,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-corner,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-resizer,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-resizer,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-resizer {
   display: none !important;
   width: 0px !important;
   height: 0px !important;
@@ -63,31 +77,45 @@ html:not(.sbr-show-scrollbars) *::-webkit-resizer {
 }
 
 /* 4. Custom JavaScript scrollbar libraries & redundant progress bars */
-html:not(.sbr-show-scrollbars) .simplebar-track,
-html:not(.sbr-show-scrollbars) .simplebar-scrollbar,
-html:not(.sbr-show-scrollbars) .simplebar-horizontal,
-html:not(.sbr-show-scrollbars) .ps__rail-y,
-html:not(.sbr-show-scrollbars) .ps__rail-x,
-html:not(.sbr-show-scrollbars) .ps__thumb-y,
-html:not(.sbr-show-scrollbars) .ps__thumb-x,
-html:not(.sbr-show-scrollbars) .os-scrollbar,
-html:not(.sbr-show-scrollbars) .os-scrollbar-track,
-html:not(.sbr-show-scrollbars) .os-scrollbar-handle,
-html:not(.sbr-show-scrollbars) .os-scrollbar-horizontal,
-html:not(.sbr-show-scrollbars) .mCSB_scrollTools,
-html:not(.sbr-show-scrollbars) .mCSB_dragger,
-html:not(.sbr-show-scrollbars) .nano-pane,
-html:not(.sbr-show-scrollbars) .nano-slider,
-html:not(.sbr-show-scrollbars) [class*="scrollbar-track"],
-html:not(.sbr-show-scrollbars) [class*="scrollbar-thumb"],
-html:not(.sbr-show-scrollbars) [class*="scrollbar-horizontal"],
-html:not(.sbr-show-scrollbars) [class*="horizontal-scrollbar"],
-html:not(.sbr-show-scrollbars) body > [class*="scroll-progress"]:not([id^="sbr-"]),
-html:not(.sbr-show-scrollbars) body > [class*="reading-progress"]:not([id^="sbr-"]),
-html:not(.sbr-show-scrollbars) body > [id*="scroll-progress"]:not([id^="sbr-"]),
-html:not(.sbr-show-scrollbars) body > [id*="reading-progress"]:not([id^="sbr-"]),
-html:not(.sbr-show-scrollbars) #nprogress,
-html:not(.sbr-show-scrollbars) .pace-progress {
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .simplebar-track,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .simplebar-scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .simplebar-horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__rail-y,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__rail-x,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__thumb-y,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__thumb-x,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar-track,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar-handle,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar-horizontal,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .mCSB_scrollTools,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .mCSB_dragger,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .nano-pane,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .nano-slider,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [data-radix-scroll-area-scrollbar],
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [data-radix-scroll-area-thumb],
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .monaco-scrollable-element > .scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .CodeMirror-vscrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .CodeMirror-hscrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .CodeMirror-scrollbar-filler,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ace_scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .el-scrollbar__bar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .n-scrollbar-rail,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .rc-virtual-list-scrollbar,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .q-scrollarea__thumb,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ag-body-horizontal-scroll,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ag-body-vertical-scroll,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [role="scrollbar"],
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="scrollbar-track"],
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="scrollbar-thumb"],
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="scrollbar-horizontal"],
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="horizontal-scrollbar"],
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [class*="scroll-progress"]:not([id^="sbr-"]),
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [class*="reading-progress"]:not([id^="sbr-"]),
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [id*="scroll-progress"]:not([id^="sbr-"]),
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [id*="reading-progress"]:not([id^="sbr-"]),
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) #nprogress,
+html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .pace-progress {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;

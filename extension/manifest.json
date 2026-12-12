@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sidebar Remover – Hide Website Sidebars",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Remove distracting sidebars from websites automatically for cleaner browsing and a distraction-free experience.",
   "permissions": ["storage", "activeTab", "tabs", "favicon", "scripting"],
   "background": { "service_worker": "background.js" },
@@ -16,7 +16,9 @@
       "matches": ["<all_urls>"],
       "css": ["scrollbars.css"],
       "run_at": "document_start",
-      "all_frames": true
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
     },
     {
       "matches": ["<all_urls>"],

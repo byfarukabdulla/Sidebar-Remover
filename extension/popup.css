@@ -1,4 +1,4 @@
-/* Self-hosted fonts: 100% GDPR compliant, 0 external calls, 100% legal, offline-ready */
+﻿/* Self-hosted fonts: 100% GDPR compliant, 0 external calls, 100% legal, offline-ready */
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
@@ -478,10 +478,10 @@ html, body {
 }
 
 /* ==========================================================================
-   Footer Section (Donate | Request Feature | Support)
+   Footer Section (Request Feature | Support)
    ========================================================================== */
 /* ==========================================================================
-   Footer Section (Neo-Brutalist 3-Button Row)
+   Footer Section (Neo-Brutalist 2-Button Row)
    ========================================================================== */
 .popup-footer {
   margin-top: 13px;
@@ -536,11 +536,6 @@ html, body {
 .neo-footer-btn:active {
   transform: translate(1.5px, 1.5px);
   box-shadow: 0.5px 0.5px 0 0 var(--border-dark);
-}
-
-.donate-btn:hover .btn-icon {
-  stroke: var(--accent-pink);
-  fill: var(--accent-pink);
 }
 
 .feature-btn:hover .btn-icon {
@@ -688,7 +683,7 @@ html, body {
   border-color: var(--accent-pink);
 }
 
-/* Made with love by WitrFaruk (Neo-Brutalist Badge Inside Support) */
+/* Made with love by byfarukabdulla (Neo-Brutalist Badge Inside Support) */
 .made-with-love-card {
   display: flex;
   align-items: center;

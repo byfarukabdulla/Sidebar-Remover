@@ -33,6 +33,59 @@
   let lastUrl = location.href;
   let scrollbarsActive = true;
 
+  const SHADOW_STYLE_ATTR = "data-sbr-shadow-style";
+  const SHADOW_CSS = `
+    :host, *, *::before, *::after {
+      scrollbar-width: none !important;
+      scrollbar-color: transparent transparent !important;
+      -ms-overflow-style: none !important;
+    }
+    ::-webkit-scrollbar, *::-webkit-scrollbar,
+    ::-webkit-scrollbar:horizontal, *::-webkit-scrollbar:horizontal,
+    ::-webkit-scrollbar:vertical, *::-webkit-scrollbar:vertical,
+    ::-webkit-scrollbar-thumb, *::-webkit-scrollbar-thumb,
+    ::-webkit-scrollbar-track, *::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner, *::-webkit-scrollbar-corner {
+      display: none !important;
+      width: 0px !important;
+      height: 0px !important;
+      background: transparent !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+  `;
+
+  function applyShadowToRoot(sr, on) {
+    if (!sr) return;
+    const existing = sr.querySelector(`style[${SHADOW_STYLE_ATTR}]`);
+    if (on) {
+      if (!existing) {
+        const st = document.createElement("style");
+        st.setAttribute(SHADOW_STYLE_ATTR, "1");
+        st.textContent = SHADOW_CSS;
+        sr.appendChild(st);
+      }
+      sr.querySelectorAll("*").forEach((el) => {
+        if (el.shadowRoot) applyShadowToRoot(el.shadowRoot, true);
+      });
+    } else if (existing) {
+      existing.remove();
+      sr.querySelectorAll("*").forEach((el) => {
+        if (el.shadowRoot) applyShadowToRoot(el.shadowRoot, false);
+      });
+    }
+  }
+
+  function syncShadowScrollbars(on, root = document.documentElement) {
+    if (!root) return;
+    if (root.shadowRoot) applyShadowToRoot(root.shadowRoot, on);
+    if (root.querySelectorAll) {
+      root.querySelectorAll("*").forEach((el) => {
+        if (el.shadowRoot) applyShadowToRoot(el.shadowRoot, on);
+      });
+    }
+  }
+
   // ---------- scrollbar control ----------
   function setScrollbars(on) {
     scrollbarsActive = on;
@@ -43,6 +96,7 @@
     } else {
       root.classList.add("sbr-show-scrollbars");
     }
+    syncShadowScrollbars(on);
   }
 
   // Synchronous initial scrollbar suppression
@@ -96,46 +150,64 @@
         visibility: hidden !important;
         pointer-events: none !important;
       }
-      html:not(.sbr-show-scrollbars),
-      html:not(.sbr-show-scrollbars) body,
-      html:not(.sbr-show-scrollbars) :root,
-      html:not(.sbr-show-scrollbars) *,
-      html:not(.sbr-show-scrollbars) *::before,
-      html:not(.sbr-show-scrollbars) *::after {
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2),
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) :root,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::before,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::after {
         scrollbar-width: none !important;
         scrollbar-color: transparent transparent !important;
         -ms-overflow-style: none !important;
       }
       /* Prevent horizontal scrollbars on top or bottom of viewport */
-      html:not(.sbr-show-scrollbars),
-      html:not(.sbr-show-scrollbars) body {
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2),
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body {
         overflow-x: clip !important;
       }
-      /* WebKit & Blink Scrollbars (both vertical & horizontal) */
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar:horizontal,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar:horizontal,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-thumb,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-thumb,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-thumb:horizontal,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-thumb:horizontal,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-track,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-track,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-track:horizontal,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-track:horizontal,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-track-piece,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-track-piece,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-track-piece:horizontal,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-track-piece:horizontal,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-button,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-button,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-button:horizontal,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-button:horizontal,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-corner,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-corner,
-      html:not(.sbr-show-scrollbars) ::-webkit-scrollbar-corner:horizontal,
-      html:not(.sbr-show-scrollbars) *::-webkit-scrollbar-corner:horizontal {
+      /* WebKit & Blink Scrollbars (root + descendants, both vertical & horizontal) */
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar:vertical,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar:vertical,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar:vertical,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-thumb,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-thumb,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-thumb,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-thumb:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-thumb:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-thumb:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-thumb:vertical,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-thumb:vertical,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-thumb:vertical,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-track,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-track,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-track,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-track:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-track:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-track:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-track-piece,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-track-piece,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-track-piece,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-track-piece:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-track-piece:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-track-piece:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-button,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-button,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-button,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-button:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-button:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-button:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-corner,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-corner,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-corner,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2)::-webkit-scrollbar-corner:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) ::-webkit-scrollbar-corner:horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) *::-webkit-scrollbar-corner:horizontal {
         display: none !important;
         width: 0px !important;
         height: 0px !important;
@@ -154,36 +226,50 @@
         box-shadow: none !important;
       }
       /* Custom JS horizontal & vertical scrollbar plugins and third-party progress bars */
-      html:not(.sbr-show-scrollbars) .simplebar-track,
-      html:not(.sbr-show-scrollbars) .simplebar-scrollbar,
-      html:not(.sbr-show-scrollbars) .simplebar-horizontal,
-      html:not(.sbr-show-scrollbars) .simplebar-track.simplebar-horizontal,
-      html:not(.sbr-show-scrollbars) .ps__rail-y,
-      html:not(.sbr-show-scrollbars) .ps__rail-x,
-      html:not(.sbr-show-scrollbars) .ps__thumb-y,
-      html:not(.sbr-show-scrollbars) .ps__thumb-x,
-      html:not(.sbr-show-scrollbars) .os-scrollbar,
-      html:not(.sbr-show-scrollbars) .os-scrollbar-track,
-      html:not(.sbr-show-scrollbars) .os-scrollbar-handle,
-      html:not(.sbr-show-scrollbars) .os-scrollbar-horizontal,
-      html:not(.sbr-show-scrollbars) .mCSB_scrollTools,
-      html:not(.sbr-show-scrollbars) .mCSB_dragger,
-      html:not(.sbr-show-scrollbars) .mCSB_scrollTools_horizontal,
-      html:not(.sbr-show-scrollbars) .nano-pane,
-      html:not(.sbr-show-scrollbars) .nano-slider,
-      html:not(.sbr-show-scrollbars) [class*="scrollbar-track"],
-      html:not(.sbr-show-scrollbars) [class*="scrollbar-thumb"],
-      html:not(.sbr-show-scrollbars) [class*="scrollbar-horizontal"],
-      html:not(.sbr-show-scrollbars) [class*="horizontal-scrollbar"],
-      html:not(.sbr-show-scrollbars) [class*="scroll-horizontal"],
-      html:not(.sbr-show-scrollbars) [class*="horizontal-scroll"],
-      html:not(.sbr-show-scrollbars) [class*="custom-scrollbar"]::-webkit-scrollbar,
-      html:not(.sbr-show-scrollbars) body > [class*="scroll-progress"]:not([id^="sbr-"]),
-      html:not(.sbr-show-scrollbars) body > [class*="reading-progress"]:not([id^="sbr-"]),
-      html:not(.sbr-show-scrollbars) body > [id*="scroll-progress"]:not([id^="sbr-"]),
-      html:not(.sbr-show-scrollbars) body > [id*="reading-progress"]:not([id^="sbr-"]),
-      html:not(.sbr-show-scrollbars) #nprogress,
-      html:not(.sbr-show-scrollbars) .pace-progress {
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .simplebar-track,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .simplebar-scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .simplebar-horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .simplebar-track.simplebar-horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__rail-y,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__rail-x,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__thumb-y,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ps__thumb-x,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar-track,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar-handle,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .os-scrollbar-horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .mCSB_scrollTools,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .mCSB_dragger,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .mCSB_scrollTools_horizontal,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .nano-pane,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .nano-slider,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [data-radix-scroll-area-scrollbar],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [data-radix-scroll-area-thumb],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .monaco-scrollable-element > .scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .CodeMirror-vscrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .CodeMirror-hscrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .CodeMirror-scrollbar-filler,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ace_scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .el-scrollbar__bar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .n-scrollbar-rail,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .rc-virtual-list-scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .q-scrollarea__thumb,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ag-body-horizontal-scroll,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .ag-body-vertical-scroll,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [role="scrollbar"],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="scrollbar-track"],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="scrollbar-thumb"],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="scrollbar-horizontal"],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="horizontal-scrollbar"],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="scroll-horizontal"],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="horizontal-scroll"],
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) [class*="custom-scrollbar"]::-webkit-scrollbar,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [class*="scroll-progress"]:not([id^="sbr-"]),
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [class*="reading-progress"]:not([id^="sbr-"]),
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [id*="scroll-progress"]:not([id^="sbr-"]),
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) body > [id*="reading-progress"]:not([id^="sbr-"]),
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) #nprogress,
+      html:not(.sbr-show-scrollbars):not(#_sbr1):not(#_sbr2) .pace-progress {
         display: none !important;
         opacity: 0 !important;
         visibility: hidden !important;
@@ -260,31 +346,40 @@
     const role0 = el.getAttribute("role");
     const named = NAME_RE.test(nameOf(el));
     const semantic = tag0 === "ASIDE" || role0 === "complementary" || tag0 === "NAV" || role0 === "navigation";
-    if (!named && !semantic) return -1;
+
+    // Sibling layout check (also detects secondary/inner sidebars with obfuscated CSS classes)
+    let hasWiderSibling = false;
+    const parent = el.parentElement;
+    if (parent) {
+      for (const sib of parent.children) {
+        if (sib === el || !(sib instanceof HTMLElement) || sib.hasAttribute(HIDDEN_ATTR)) continue;
+        const r = sib.getBoundingClientRect();
+        if (r.width >= rect.width * 1.3 && r.height >= vh * 0.3) {
+          const horizontallySeparate = r.left >= rect.right - 10 || r.right <= rect.left + 10;
+          if (horizontallySeparate) { hasWiderSibling = true; break; }
+        }
+      }
+    }
+
+    const navItemCount = (!named && !semantic && hasWiderSibling)
+      ? el.querySelectorAll("a, [role=link], [role=menuitem], [role=treeitem], [role=tab]").length
+      : 0;
+    const structuralSidebar = hasWiderSibling && rect.width >= 100 && rect.width <= 420 && rect.height >= vh * 0.5 && navItemCount >= 4;
+
+    if (!named && !semantic && !structuralSidebar) return -1;
 
     let score = 0;
     if (tag0 === "ASIDE") score += 3;
     if (role0 === "complementary") score += 3;
     if (tag0 === "NAV" || role0 === "navigation") score += 2;
     if (named) score += 3;
-    if (/sidebar|navigation|menu|rail/i.test(labelOf(el))) score += 2;
+    if (structuralSidebar) score += 2;
+    if (/sidebar|navigation|menu|rail|settings/i.test(labelOf(el))) score += 2;
     if (cs.position === "fixed" || cs.position === "sticky") score += 2;
     if (rect.height >= vh * 0.65) score += 1;
     if (onLeft && rect.left <= 25) score += 1;
     if (onRight && rect.right >= vw - 25) score += 1;
-
-    // Sibling layout check
-    const parent = el.parentElement;
-    if (parent) {
-      for (const sib of parent.children) {
-        if (sib === el || !(sib instanceof HTMLElement)) continue;
-        const r = sib.getBoundingClientRect();
-        if (r.width >= rect.width * 1.3 && r.height >= vh * 0.3) {
-          const horizontallySeparate = r.left >= rect.right - 10 || r.right <= rect.left + 10;
-          if (horizontallySeparate) { score += 2; break; }
-        }
-      }
-    }
+    if (hasWiderSibling) score += 2;
 
     return score;
   }
@@ -293,7 +388,18 @@
     const out = new Set();
     const sel = "aside, nav, [role=complementary], [role=navigation], [id*='side' i], [class*='side' i], [class*='drawer' i], [class*='rail' i], [class*='nav' i], [class*='menu' i]";
     if (root instanceof HTMLElement && root.matches(sel)) out.add(root);
-    if (root.querySelectorAll) root.querySelectorAll(sel).forEach((e) => out.add(e));
+    if (root.querySelectorAll) {
+      root.querySelectorAll(sel).forEach((e) => out.add(e));
+      // Also inspect siblings of main/[role=main] so obfuscated-class secondary sidebars are evaluated
+      root.querySelectorAll("main, [role=main]").forEach((m) => {
+        const p = m.parentElement;
+        if (p) {
+          for (const ch of p.children) {
+            if (ch instanceof HTMLElement && ch !== m) out.add(ch);
+          }
+        }
+      });
+    }
     return out;
   }
 
@@ -384,6 +490,7 @@
   function scan(roots) {
     if (!enabled || paused || !document.body) return;
     try {
+      if (scrollbarsActive) roots.forEach((r) => { if (r && r.isConnected) syncShadowScrollbars(true, r); });
       const cands = new Set();
       roots.forEach((r) => { if (r && r.isConnected) candidatesIn(r).forEach((c) => cands.add(c)); });
       const chosen = pickHighConfidence(cands);
@@ -524,6 +631,7 @@
     if (location.href === lastUrl) return;
     lastUrl = location.href;
     requestAnimationFrame(() => {
+      if (scrollbarsActive) syncShadowScrollbars(true);
       resetEvaluated();
       fullRescan();
     });
@@ -559,4 +667,7 @@
   } else {
     apply();
   }
+  window.addEventListener("load", () => {
+    if (scrollbarsActive) syncShadowScrollbars(true);
+  }, { once: true });
 })();
